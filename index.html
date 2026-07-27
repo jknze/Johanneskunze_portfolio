@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Johannes — Produktmanager, AI-native Prozesse</title>
+<meta name="description" content="Johannes baut Produktprozesse, in denen Agenten echte Arbeit übernehmen. Hauptprojekt: Johnny AI, ein lokales macOS-Tool für Meeting-Transkription.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#efece4;
+    --bg-alt:#f6f4ee;
+    --paper:#fffdf8;
+    --ink:#1a1815;
+    --ink-soft:#4a443c;
+    --ink-faint:#7a6f60;
+    --ink-mute:#8d8375;
+    --border:#d5cfc3;
+    --border-strong:#ded8cc;
+    --accent:#8a5a3c;
+    --accent-hover:#6b432b;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  html,body{margin:0;padding:0;background:var(--bg);}
+  body{
+    font-family:'Geist',sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#e2d6c6;color:var(--ink);}
+
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{color:var(--accent-hover);}
+
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 36px;}
+
+  em{font-style:italic;color:var(--accent);}
+
+  /* Header */
+  header{border-bottom:1px solid var(--ink);}
+  .masthead{
+    max-width:1180px;margin:0 auto;padding:20px 36px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  }
+  .brand{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink);}
+  .tagline{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.1em;color:var(--ink-faint);}
+  nav{display:flex;gap:22px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.06em;}
+  nav a{color:var(--ink-faint);}
+  nav a:hover{color:var(--ink);}
+
+  /* Hero */
+  .hero{border-bottom:1px solid var(--border);}
+  .hero .wrap{
+    padding:80px 36px 72px;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:56px;align-items:start;
+  }
+  .hero h1{
+    font-family:'Newsreader',serif;font-size:clamp(42px,6vw,80px);line-height:1.02;
+    font-weight:300;letter-spacing:-0.03em;margin:0;text-wrap:balance;
+  }
+  .hero-side{display:grid;gap:26px;padding-top:10px;}
+  .hero-side p.lead{font-size:18px;line-height:1.7;color:var(--ink-soft);margin:0;font-weight:300;text-wrap:pretty;}
+  .hero-side p.lead strong{color:var(--ink);font-weight:500;}
+  .stat-row{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:20px;
+    border-top:1px solid var(--border);padding-top:22px;
+  }
+  .stat-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-mute);margin:0 0 6px;}
+  .stat-value{font-size:14px;color:var(--ink);margin:0;line-height:1.5;}
+
+  /* Section scaffolding */
+  section{border-bottom:1px solid var(--border);}
+  .section-alt{background:var(--bg-alt);}
+  .section-pad{padding:76px 36px;}
+  .eyebrow-row{display:flex;align-items:baseline;gap:16px;margin-bottom:36px;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-mute);}
+  .eyebrow-rule{flex:1;height:1px;background:var(--border);}
+
+  /* Johnny AI */
+  .feature-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:56px;
+    align-items:start;margin-bottom:52px;
+  }
+  .feature-grid h2{font-family:'Newsreader',serif;font-size:clamp(34px,4.6vw,56px);line-height:1.05;font-weight:400;letter-spacing:-0.025em;margin:0 0 18px;}
+  .feature-sub{font-family:'Newsreader',serif;font-size:22px;line-height:1.5;font-weight:300;font-style:italic;color:var(--accent);margin:0 0 24px;text-wrap:pretty;}
+  .feature-body{font-size:16px;line-height:1.75;color:var(--ink-soft);margin:0;font-weight:300;text-wrap:pretty;}
+
+  .highlight-stack{display:grid;gap:1px;background:var(--border-strong);border:1px solid var(--border-strong);}
+  .highlight-card{background:var(--paper);padding:24px 26px;}
+  .highlight-card p.h-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px;}
+  .highlight-card p.h-body{font-size:14px;line-height:1.65;color:var(--ink-soft);margin:0;}
+
+  /* Screenshots */
+  .shots{margin-bottom:52px;}
+  .shot-main{border:1px solid var(--border-strong);background:var(--paper);padding:14px;margin-bottom:14px;}
+  .shot-frame{position:relative;width:100%;aspect-ratio:16/10;}
+  .shot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;}
+  .shot-cell{border:1px solid var(--border-strong);background:var(--paper);padding:12px;}
+  .shot-frame-sm{position:relative;width:100%;aspect-ratio:4/3;}
+  .shot-placeholder{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:12px;border:1px dashed var(--border);background:var(--bg-alt);
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-mute);letter-spacing:0.02em;
+  }
+  .shot-caption{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;color:var(--ink-mute);margin:14px 0 0;}
+
+  /* Workflow steps */
+  .step-row{
+    border-top:1px solid var(--border);padding-top:40px;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;
+  }
+  .step-no{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-mute);margin:0 0 10px;letter-spacing:0.1em;}
+  .step-title{font-family:'Newsreader',serif;font-size:21px;font-weight:400;color:var(--ink);margin:0 0 8px;}
+  .step-body{font-size:14px;line-height:1.65;color:#5a534a;margin:0;font-weight:300;}
+
+  /* Haltung */
+  .statement-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:56px;align-items:start;
+    margin-bottom:56px;padding-bottom:56px;border-bottom:1px solid var(--border);
+  }
+  blockquote{margin:0;}
+  blockquote p{font-family:'Newsreader',serif;font-size:clamp(28px,3.6vw,44px);line-height:1.2;font-weight:300;letter-spacing:-0.02em;margin:0;text-wrap:pretty;}
+  .statement-side{display:grid;gap:22px;padding-top:8px;}
+  .statement-side > p{font-size:16px;line-height:1.75;color:var(--ink-soft);margin:0;font-weight:300;text-wrap:pretty;}
+  .statement-notes{display:grid;gap:18px;border-top:1px solid var(--border);padding-top:22px;}
+  .statement-notes p.n-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;}
+  .statement-notes p.n-body{font-size:15px;line-height:1.7;color:var(--ink-soft);margin:0;font-weight:300;text-wrap:pretty;}
+
+  .bento{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px;
+    background:var(--border-strong);border:1px solid var(--border-strong);
+  }
+  .bento-cell{background:var(--bg);padding:34px 32px;}
+  .bento-cell h3{font-family:'Newsreader',serif;font-size:26px;font-weight:400;margin:0 0 12px;}
+  .bento-cell p{font-size:15px;line-height:1.7;color:var(--ink-soft);margin:0;font-weight:300;text-wrap:pretty;}
+
+  /* Prozess */
+  .process-intro{margin-top:56px;}
+  .process-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-mute);margin:0 0 8px;}
+  .process-heading{font-family:'Newsreader',serif;font-size:clamp(24px,3vw,34px);line-height:1.25;font-weight:300;margin:0 0 40px;max-width:720px;text-wrap:pretty;}
+  .process-row{
+    display:grid;grid-template-columns:64px minmax(180px,1fr) minmax(260px,2fr);gap:28px;
+    padding:26px 0;border-top:1px solid var(--border);align-items:start;
+  }
+  .process-row .p-no{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent);padding-top:4px;}
+  .process-row .p-title{font-family:'Newsreader',serif;font-size:23px;font-weight:400;margin:0 0 6px;}
+  .process-row .p-tools{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-mute);margin:0;letter-spacing:0.04em;}
+  .process-row .p-body{font-size:15px;line-height:1.75;color:var(--ink-soft);margin:0;font-weight:300;text-wrap:pretty;}
+
+  .now-bento{
+    margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px;
+    background:var(--border-strong);border:1px solid var(--border-strong);
+  }
+  .now-cell{background:var(--bg-alt);padding:34px 32px;}
+  .now-cell > p.now-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-mute);margin:0 0 18px;}
+  .now-list{display:grid;gap:14px;}
+  .now-list p{font-size:15px;line-height:1.6;color:var(--ink);margin:0;display:flex;gap:12px;}
+  .now-list p span{color:var(--accent);font-family:'IBM Plex Mono',monospace;}
+  .tool-tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .tool-tag{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);border:1px solid var(--border);background:var(--paper);padding:6px 11px;}
+
+  /* Weitere Projekte */
+  .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px;}
+  .project-card{display:grid;gap:14px;align-content:start;}
+  .project-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
+  .project-head h3{font-family:'Newsreader',serif;font-size:28px;font-weight:400;margin:0;}
+  .badge{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.1em;color:var(--ink-faint);border:1px solid var(--border);padding:3px 9px;}
+  .project-sub{font-family:'Newsreader',serif;font-size:18px;line-height:1.5;font-style:italic;font-weight:300;color:var(--accent);margin:0;text-wrap:pretty;}
+  .project-body{font-size:15px;line-height:1.75;color:var(--ink-soft);margin:0;font-weight:300;text-wrap:pretty;}
+
+  /* Footer / Kontakt */
+  footer{background:var(--ink);color:var(--bg);}
+  footer .wrap{padding:88px 36px 64px;}
+  .footer-eyebrow{color:var(--ink-mute);}
+  .footer-rule{background:#3a352e;}
+  .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:56px;align-items:end;}
+  .footer-grid h2{font-family:'Newsreader',serif;font-size:clamp(32px,4.4vw,52px);line-height:1.08;font-weight:300;letter-spacing:-0.02em;margin:0;text-wrap:balance;color:var(--bg);}
+  .footer-side{display:grid;gap:26px;}
+  .footer-side p{font-size:16px;line-height:1.7;color:#b5ada1;margin:0;font-weight:300;text-wrap:pretty;}
+  .footer-links{display:flex;flex-wrap:wrap;gap:12px;}
+  .btn-solid{background:var(--bg);color:var(--ink);font-size:15px;font-weight:500;padding:13px 24px;display:inline-block;}
+  .btn-solid:hover{background:var(--paper);color:var(--ink);}
+  .btn-outline{font-size:15px;color:var(--bg);padding:13px 20px;border:1px solid #4a443c;display:inline-block;}
+  .btn-outline:hover{border-color:var(--ink-mute);color:var(--paper);}
+  .copyright{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#6b645a;margin:72px 0 0;}
+
+  @media (max-width:640px){
+    .wrap, .masthead, .hero .wrap, footer .wrap{padding-left:22px;padding-right:22px;}
+    .section-pad{padding:56px 22px;}
+    .process-row{grid-template-columns:1fr;gap:10px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="masthead">
+    <span class="brand">Johannes</span>
+    <span class="tagline">Produktmanager — AI-native Prozesse</span>
+    <nav>
+      <a href="#johnny">01</a>
+      <a href="#haltung">02</a>
+      <a href="#kontakt">03</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap">
+    <h1>Ich baue Produkt&shy;prozesse, in denen <em>Agenten</em> echte Arbeit übernehmen.</h1>
+    <div class="hero-side">
+      <p class="lead"><strong>Hi, ich bin Johannes.</strong> Als Produktmanager arbeite ich daran, wie Teams mit agentischen Workflows von der Idee zum funktionierenden Produkt kommen. Menschen nutzen das Produkt am Ende – und Menschen bauen es gemeinsam. Genau deshalb reizt mich AI: Sie nimmt uns die mechanische Arbeit ab und gibt uns mehr Zeit für das, was Menschlichkeit wirklich ausmacht – interagieren, kooperieren, entscheiden. Wenn das passende Werkzeug fehlt, baue ich es selbst; zuletzt ein lokales Transkriptions-Tool, das ich und meine Kollegen täglich nutzen.</p>
+      <div class="stat-row">
+        <div>
+          <p class="stat-label">Schwerpunkt</p>
+          <p class="stat-value">Agentische Workflows</p>
+        </div>
+        <div>
+          <p class="stat-label">Haltung</p>
+          <p class="stat-value">Menschzentriert, AI&nbsp;first</p>
+        </div>
+        <div>
+          <p class="stat-label">Basis</p>
+          <p class="stat-value">Deutschland · remote</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Johnny AI -->
+<section id="johnny" class="section-alt">
+  <div class="wrap section-pad">
+    <div class="eyebrow-row">
+      <span class="eyebrow">01 — Hauptprojekt</span>
+      <div class="eyebrow-rule"></div>
+    </div>
+
+    <div class="feature-grid">
+      <div>
+        <h2>Johnny AI</h2>
+        <p class="feature-sub">Meeting-Transkription für macOS, die den Rechner nie verlässt.</p>
+        <p class="feature-body">Transkription, Sprechererkennung und – wenn gewünscht – die Zusammenfassung laufen vollständig on-device. Kein Cloud-Zwang heißt hier nicht „optional abschaltbar", sondern: die Architektur braucht die Cloud nicht. Wer trotzdem ein API-Modell will, kann es einschalten. Die Entscheidung liegt beim Nutzer, nicht im Produkt.</p>
+      </div>
+      <div class="highlight-stack">
+        <div class="highlight-card">
+          <p class="h-label">Privacy by design</p>
+          <p class="h-body">Audio, Transkript und Sprecherprofile bleiben lokal – auch bei Kundengesprächen und internen Themen.</p>
+        </div>
+        <div class="highlight-card">
+          <p class="h-label">End-to-End-Workflow</p>
+          <p class="h-body">Kalender rein, Claude Code raus: aus dem Meeting entstehen direkt Aufgaben und Code, nicht nur Notizen.</p>
+        </div>
+        <div class="highlight-card">
+          <p class="h-label">Selbst gebaut</p>
+          <p class="h-body">Nativ für macOS, entwickelt mit Claude Code. Im täglichen Einsatz bei mir und Kollegen.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screenshots: swap the .shot-placeholder divs below for real <img src="assets/..."> once you have screenshots -->
+    <div class="shots">
+      <div class="shot-main">
+        <div class="shot-frame">
+          <div class="shot-placeholder">Screenshot: Johnny AI Hauptfenster</div>
+        </div>
+      </div>
+      <div class="shot-grid">
+        <div class="shot-cell">
+          <div class="shot-frame-sm"><div class="shot-placeholder">Transkript-Ansicht</div></div>
+        </div>
+        <div class="shot-cell">
+          <div class="shot-frame-sm"><div class="shot-placeholder">Zusammenfassung / Aufgaben</div></div>
+        </div>
+        <div class="shot-cell">
+          <div class="shot-frame-sm"><div class="shot-placeholder">Lokale Modelle / Kalender</div></div>
+        </div>
+      </div>
+      <p class="shot-caption">Johnny AI — macOS, native. Bildunterschrift hier ergänzen.</p>
+    </div>
+
+    <!-- Workflow-Kette -->
+    <div class="step-row">
+      <div>
+        <p class="step-no">01</p>
+        <p class="step-title">Aufnehmen</p>
+        <p class="step-body">Transkription via NVIDIA Parakeet, Sprechererkennung automatisch – beides on-device.</p>
+      </div>
+      <div>
+        <p class="step-no">02</p>
+        <p class="step-title">Verdichten</p>
+        <p class="step-body">Zusammenfassung optional: lokal über Ollama oder per API.</p>
+      </div>
+      <div>
+        <p class="step-no">03</p>
+        <p class="step-title">Verknüpfen</p>
+        <p class="step-body">Kalenderintegration bringt Teilnehmer und Kontext ins Transkript.</p>
+      </div>
+      <div>
+        <p class="step-no">04</p>
+        <p class="step-title">Weitergeben</p>
+        <p class="step-body">Transkript und Summary direkt als lokale Datei zur Weiterverarbeitung – Ergebnis statt Notiz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Haltung / Arbeitsweise -->
+<section id="haltung">
+  <div class="wrap section-pad">
+    <div class="eyebrow-row">
+      <span class="eyebrow">02 — Arbeitsweise</span>
+      <div class="eyebrow-rule"></div>
+    </div>
+
+    <div class="statement-grid">
+      <blockquote>
+        <p>KI soll die Arbeit übernehmen, die <em>nicht menschlich</em> ist – damit Raum bleibt für die, die es ist.</p>
+      </blockquote>
+      <div class="statement-side">
+        <p>Das ist für mich keine Floskel, sondern der Maßstab für Produktentscheidungen. Automatisieren, was repetitiv, mechanisch und zermürbend ist. Und alles schützen, was Urteilsvermögen, Kontext und Beziehung braucht.</p>
+        <div class="statement-notes">
+          <div>
+            <p class="n-label">Im Produkt</p>
+            <p class="n-body">Ich baue für die Menschen, die das Produkt am Ende benutzen – gegen echte Probleme, nicht gegen Roadmap-Zeilen. Wenn ich nicht benennen kann, wem es konkret hilft, ist es nicht fertig gedacht.</p>
+          </div>
+          <div>
+            <p class="n-label">In der Zusammenarbeit</p>
+            <p class="n-body">Je mehr Arbeit an Modelle geht, desto wichtiger wird, wie wir miteinander umgehen. Zuhören, Kontext teilen, Entscheidungen erklären – das lässt sich nicht delegieren, und genau darin liegt der Unterschied.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bento">
+      <div class="bento-cell">
+        <h3>Menschen zuerst</h3>
+        <p>Erst die Frage, wem das Produkt das Leben leichter macht, und wie – dann die Technik. Nie umgekehrt.</p>
+      </div>
+      <div class="bento-cell">
+        <h3>Prototyp vor Deck</h3>
+        <p>Eine funktionierende Version klärt Fragen, die keine Präsentation beantwortet. Ich baue lieber am zweiten Tag als im zweiten Quartal.</p>
+      </div>
+      <div class="bento-cell">
+        <h3>Specs, die Agenten lesen</h3>
+        <p>Anforderungen so schreiben, dass ein Coding-Agent sie ausführen kann. Diese Präzision hilft am Ende allen im Team.</p>
+      </div>
+    </div>
+
+    <!-- Prozess -->
+    <div class="process-intro">
+      <p class="process-eyebrow">Mein Produktprozess, AI-native</p>
+      <p class="process-heading">Nicht „KI als Tool im Prozess", sondern ein Prozess, der davon ausgeht, dass Agenten Teile der Arbeit selbst erledigen.</p>
+
+      <div class="process-row">
+        <span class="p-no">01</span>
+        <div>
+          <p class="p-title">Anforderungen sammeln</p>
+          <p class="p-tools">Interviews · LLM-Auswertung</p>
+        </div>
+        <p class="p-body">So nah an den späteren Nutzern wie möglich: Gespräche, Beobachtung, Support-Signale. Das Modell verdichtet und strukturiert, ich entscheide, welche Probleme wirklich zählen.</p>
+      </div>
+      <div class="process-row">
+        <span class="p-no">02</span>
+        <div>
+          <p class="p-title">Prototyp bauen</p>
+          <p class="p-tools">Claude Code · klickbar</p>
+        </div>
+        <p class="p-body">Kein produktiver Code, sondern eine Attrappe, die aussieht und sich anfühlt wie die echte Software: Klickpfade, Zustände, Business-Logik. In Minuten spürt man, was an welcher Stelle Sinn ergibt – und was nicht.</p>
+      </div>
+      <div class="process-row">
+        <span class="p-no">03</span>
+        <div>
+          <p class="p-title">PRD im Gleichschritt</p>
+          <p class="p-tools">Spec ↔ Prototyp</p>
+        </div>
+        <p class="p-body">Prototyp und Spezifikation bewegen sich immer gemeinsam. Jede Iteration am Prototyp schreibt sich in die Spec zurück, sodass am Ende ein PRD steht, das den Prototyp 1:1 abbildet – implementierbar, ohne weitere Klärungsschleifen.</p>
+      </div>
+      <div class="process-row">
+        <span class="p-no">04</span>
+        <div>
+          <p class="p-title">Agent-Harness</p>
+          <p class="p-tools">Regeln · Guardrails · Tests</p>
+        </div>
+        <p class="p-body">Damit ein Agent verlässlich abliefert, braucht er mehr als eine gute Spec: verbindliche Konventionen, Architekturvorgaben, Definition of Done, automatische Tests und Checks vor jedem Merge. Das Harness ist die Voraussetzung dafür, dass Qualität nicht vom Zufall des einzelnen Runs abhängt.</p>
+      </div>
+      <div class="process-row">
+        <span class="p-no">05</span>
+        <div>
+          <p class="p-title">Agentisch umsetzen</p>
+          <p class="p-tools">Coding-Agenten · Review</p>
+        </div>
+        <p class="p-body">Aus PRD und Harness baut und testet der Agent. Meine Rolle verschiebt sich vom Beschreiben zum Prüfen: bewerten, ob das Ergebnis der Absicht entspricht, und nachsteuern, wo es abweicht.</p>
+      </div>
+      <div class="process-row">
+        <span class="p-no">06</span>
+        <div>
+          <p class="p-title">Zurück zu den Nutzern</p>
+          <p class="p-tools">Feedback · Iteration</p>
+        </div>
+        <p class="p-body">Bewertet wird dort, wo die Software später läuft – bei den Leuten, die sie benutzen. Deren Reaktionen gehen direkt in die nächste Runde aus Prototyp und PRD. Die Schleife endet nicht, sie wird nur kürzer.</p>
+      </div>
+    </div>
+
+    <div class="now-bento">
+      <div class="now-cell">
+        <p class="now-label">Woran ich gerade arbeite</p>
+        <div class="now-list">
+          <p><span>—</span>Johnny AI: Sprechererkennung schärfen, Kalender-Kontext ausbauen</p>
+          <p><span>—</span>Evals für Agenten-Workflows: wie messe ich, ob ein Agent gut arbeitet?</p>
+          <p><span>—</span>Discovery mit LLMs: Interviews auswerten, ohne die Nuancen zu verlieren</p>
+        </div>
+      </div>
+      <div class="now-cell">
+        <p class="now-label">Womit</p>
+        <div class="tool-tags">
+          <span class="tool-tag">Claude Code</span>
+          <span class="tool-tag">Swift / macOS</span>
+          <span class="tool-tag">Ollama</span>
+          <span class="tool-tag">Parakeet</span>
+          <span class="tool-tag">React</span>
+          <span class="tool-tag">Supabase</span>
+          <span class="tool-tag">Figma</span>
+          <span class="tool-tag">Linear</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Weitere Projekte -->
+<section class="section-alt">
+  <div class="wrap section-pad">
+    <div class="eyebrow-row">
+      <span class="eyebrow">Außerdem gebaut</span>
+      <div class="eyebrow-rule"></div>
+    </div>
+
+    <div class="project-grid">
+      <article class="project-card">
+        <div class="project-head">
+          <h3>NextBahn Berlin</h3>
+          <span class="badge">IM EINSATZ</span>
+        </div>
+        <p class="project-sub">Der Blick aufs Abfahrtsschild, bevor man am Bahnsteig steht.</p>
+        <p class="project-body">Standortbasiert: nächste Haltestelle, nächste Abfahrten, Störungen – auf einen Blick, ohne Suchen und Filtern. Die einzige Frage, die die App beantwortet: rennen oder Zeit haben?</p>
+      </article>
+      <article class="project-card">
+        <div class="project-head">
+          <h3>Russian Case Trainer</h3>
+          <span class="badge">IM EINSATZ</span>
+        </div>
+        <p class="project-sub">Kein Kurs für alle, sondern Übungen für die Fehler, die ich wirklich mache.</p>
+        <p class="project-body">Personalisierte App zum Üben russischer Fälle: Multiple-Choice, 200 Übungen in drei Leveln. Aus eigenem Bedarf entstanden – und deshalb genau auf die Fehler zugeschnitten, die ich wirklich mache.</p>
+      </article>
+      <article class="project-card">
+        <div class="project-head">
+          <h3>SlowMind</h3>
+          <span class="badge">KONZEPT / PROTOTYP</span>
+        </div>
+        <p class="project-sub">Zu Ende gedacht, bewusst nicht gelauncht – manchmal ist das die richtige Produktentscheidung.</p>
+        <p class="project-body">Deutschsprachige Hypno-Meditation-App (iOS/Web) im Freemium-Modell, gebaut auf React, Supabase und Stripe. PRD, Finanzmodell und funktionaler Prototyp standen – bewusst nicht weitergeführt. Der Wert lag im Durchdenken von Markt und Modell, nicht im Launch.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Kontakt -->
+<footer id="kontakt">
+  <div class="wrap">
+    <div class="eyebrow-row">
+      <span class="eyebrow footer-eyebrow">03 — Kontakt</span>
+      <div class="eyebrow-rule footer-rule"></div>
+    </div>
+    <div class="footer-grid">
+      <h2>Etwas bauen, das es noch nicht gibt? <em style="color:#c99b74;">Erzähl mir davon.</em></h2>
+      <div class="footer-side">
+        <p>Ich freue mich über Austausch zu AI-native Produktprozessen, agentischen Workflows und local-first AI – und über interessante Anfragen.</p>
+        <div class="footer-links">
+          <!-- TODO: echte E-Mail-Adresse und Profil-Links eintragen -->
+          <a class="btn-solid" href="mailto:hallo@dein-name.de">hallo@dein-name.de</a>
+          <a class="btn-outline" href="https://linkedin.com">LinkedIn</a>
+          <a class="btn-outline" href="https://github.com">GitHub</a>
+        </div>
+      </div>
+    </div>
+    <p class="copyright">© 2026 Johannes — gebaut mit Claude Code</p>
+  </div>
+</footer>
+
+</body>
+</html>
