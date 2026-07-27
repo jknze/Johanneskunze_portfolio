@@ -78,15 +78,17 @@ nav a:hover{color:var(--ink);}
   border-top:1px solid var(--border);padding-top:22px;
 }
 
-/* Button auf hellem Grund (Footer-Buttons sind für den dunklen Grund gebaut) */
+/* Textlink mit Pfeil auf hellem Grund. Bewusst ohne Rahmen/Fläche: umrahmt sind
+   hier nur Mono-Tags und Papier-Karten, gefüllte Buttons gibt es nur im dunklen
+   Footer. Statt Kasten eine Haarlinie unter dem Text — wie die Section-Rules. */
 .btn-inline{
   display:inline-flex;align-items:center;gap:10px;
-  font-size:15px;font-weight:500;color:var(--ink);
-  background:var(--paper);border:1px solid var(--border);padding:12px 20px;
-  transition:border-color .15s ease,color .15s ease;
+  font-size:16px;font-weight:500;color:var(--accent);
+  border-bottom:1px solid var(--border);padding-bottom:7px;
+  transition:color .15s ease,border-color .15s ease;
 }
-.btn-inline span{font-family:'IBM Plex Mono',monospace;color:var(--accent);transition:transform .15s ease;}
-.btn-inline:hover{border-color:var(--accent);color:var(--accent);}
+.btn-inline span{font-family:'IBM Plex Mono',monospace;transition:transform .15s ease;}
+.btn-inline:hover{color:var(--accent-hover);border-bottom-color:var(--accent);}
 .btn-inline:hover span{transform:translateX(3px);}
 .stat-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-mute);margin:0 0 6px;}
 .stat-value{font-size:14px;color:var(--ink);margin:0;line-height:1.5;}
