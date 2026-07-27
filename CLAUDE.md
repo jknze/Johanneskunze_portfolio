@@ -9,8 +9,8 @@ interessante Anfragen/Projekte.
 
 ## Domain & Hosting
 - Domain: johanneskunze.com (bereits gekauft via Namecheap)
-- Geplanter Hosting-Stack: Vercel oder Cloudflare Pages, verbunden mit einem
-  GitHub-Repo (Auto-Deploy bei jedem Push)
+- Hosting: Vercel, verbunden mit GitHub-Repo github.com/jknze/Johanneskunze_portfolio
+  (Auto-Deploy bei jedem Push auf main)
 - Aktuell: statische Single-Page-Site (index.html mit eingebettetem CSS)
 
 ## Inhalt der Seite (bereits umgesetzt)
@@ -37,8 +37,9 @@ interessante Anfragen/Projekte.
       Zusammenfassung/Aufgaben, lokale Modelle/Kalender)
 - [ ] Inhalt zu "NextBahn Berlin" nochmal mit Johannes gegenprüfen — stammt aus einer
       früheren Claude-Design-Session, war in diesem Chat noch nicht im Detail bestätigt
-- [ ] GitHub-Repo aufsetzen (öffentlich ist hier unproblematisch, kein sensibler Code),
-      mit Vercel/Cloudflare Pages verbinden, DNS bei Namecheap auf den Host zeigen lassen
+- [x] GitHub-Repo aufgesetzt (github.com/jknze/Johanneskunze_portfolio), mit Vercel
+      verbunden (Auto-Deploy bei Push), DNS bei Namecheap auf Vercel umgestellt —
+      Seite läuft live unter johanneskunze.com
 
 ## Design
 Editorial/Zeitungs-Look: warmer Creme-Hintergrund (#efece4), Terrakotta-Akzent
