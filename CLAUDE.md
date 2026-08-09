@@ -57,8 +57,9 @@ blockiert wird — deshalb serviert das Skript aus einem Spiegel im Scratchpad.
   Meeting-Transkription, komplett lokal/offline (NVIDIA Parakeet oder
   Whisper, lokale Sprechererkennung), optionale Zusammenfassung lokal via
   Ollama oder per API, Kalenderintegration, Übergabe an Claude Code
-  → vier echte Screenshots: Hauptfenster/Zusammenfassung, Transkript,
-    Zusammenfassung/Aufgaben, lokale Modelle
+  → Screenshot-Plätze aktuell Platzhalter (`.shot-placeholder`), siehe
+    TODO unten — die vier zuvor eingebundenen Screenshots zeigten ein
+    echtes Kundenmeeting und wurden entfernt
   Dazu drei weitere Projekte: NextBahn (Berlin-ÖPNV, standortbasiert),
   Russian Case Trainer (Multiple-Choice-App zum Üben russischer Fälle),
   SlowMind (deutschsprachige Hypno-Meditation-App, bewusst nicht
@@ -72,11 +73,28 @@ blockiert wird — deshalb serviert das Skript aus einem Spiegel im Scratchpad.
   Impressum/Datenschutz-Links (alle Seiten)
 
 ## Offene TODOs
+- [ ] **Johnny-AI-Screenshots ersetzen.** Die vier Screenshots aus dem
+      Design-Export (Hauptfenster, Transkript, Zusammenfassung, Modelle)
+      zeigten alle dieselbe echte Aufnahme eines Kundenmeetings
+      ("Discovery Partnerportal-Integration – Ostermann Consulting") mit
+      echten vollen Namen von Teilnehmenden (Julia Krämer, Daniel Ostermann,
+      Fabian Wei) und vertraulichen Anforderungsdetails; die Sidebar zeigte
+      zusätzlich weitere echte Meeting-Titel/Namen. Wurden entfernt (Bilder
+      gelöscht, `index.html`/`projekte.html` zeigen `.shot-placeholder`),
+      auch aus dem Open-Graph-Bild `og.jpg` (durch eine textbasierte Karte
+      ersetzt). Für echte Screenshots: entweder mit Demo-/Fake-Daten neu
+      aufnehmen oder vorhandene Aufnahmen mit Einverständnis der genannten
+      Personen/des Kunden freigeben. Achtung: die alten Bilder stecken noch
+      in der Git-Historie (Commit `661d8f3`) und ggf. im Vercel-Cache
+      früherer Deployments — falls das relevant ist (Repo ist public auf
+      GitHub), Historie separat bereinigen (z. B. BFG/`git filter-repo`) und
+      alte Vercel-Deployments löschen.
 - [ ] Inhalt zu "NextBahn" nochmal mit Johannes gegenprüfen — stammt
       ursprünglich aus einer früheren Claude-Design-Session
 - [ ] Falls NextBahn und/oder Russian Case Trainer öffentlich erreichbar
       sind: direkte Links in den Projektkarten ergänzen
-- [ ] Optional: kurzes GIF/Video von Johnny AI statt reiner Standbilder
+- [ ] Optional: kurzes GIF/Video von Johnny AI statt reiner Standbilder (mit
+      anonymisierten/Demo-Daten)
 - [ ] Impressum/Datenschutz sind selbst erstellte Texte, keine Rechtsberatung —
       im Zweifel juristisch prüfen lassen. Inhaltlich unverändert seit der
       letzten Prüfung (siehe Redesign-Notiz unten).
