@@ -719,6 +719,10 @@ strong { font-weight: 600; color: var(--ink); }
      hängt die Rahmenlinie unter dem Bild in leerer Fläche „in der Luft". */
   .hero-grid    { grid-template-columns: 1.1fr 1fr; align-items: start; }
   .hero-text    { padding: 64px 36px 56px 0; }
+  /* Oberkante Foto auf Höhe der H1, nicht des Eyebrows darüber:
+     hero-text padding-top (64px) + Eyebrow-Zeile (~15px) + dessen
+     margin-bottom (16px) + Grid-gap (26px) = 121px. */
+  .hero-portrait { margin-top: 121px; }
   .hero-portrait .frame { border-left: 1px solid var(--line); }
 
   .feature-grid { grid-template-columns: 1fr 1fr; align-items: start; }
