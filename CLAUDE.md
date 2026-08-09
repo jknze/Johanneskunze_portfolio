@@ -57,9 +57,11 @@ blockiert wird — deshalb serviert das Skript aus einem Spiegel im Scratchpad.
   Meeting-Transkription, komplett lokal/offline (NVIDIA Parakeet oder
   Whisper, lokale Sprechererkennung), optionale Zusammenfassung lokal via
   Ollama oder per API, Kalenderintegration, Übergabe an Claude Code
-  → Screenshot-Plätze aktuell Platzhalter (`.shot-placeholder`), siehe
-    TODO unten — die vier zuvor eingebundenen Screenshots zeigten ein
-    echtes Kundenmeeting und wurden entfernt
+  → vier Screenshots: Hauptfenster/Zusammenfassung, Transkript,
+    Zusammenfassung/Aufgaben, lokale Modelle. Das gezeigte Meeting
+    ("Discovery Partnerportal-Integration – Ostermann Consulting") ist
+    laut Johannes durchgängig Demo-/Testdaten, keine echte Kundensitzung
+    — kurzzeitig entfernt und nach Rückfrage wieder eingesetzt
   Dazu drei weitere Projekte: NextBahn (Berlin-ÖPNV, standortbasiert),
   Russian Case Trainer (Multiple-Choice-App zum Üben russischer Fälle),
   SlowMind (deutschsprachige Hypno-Meditation-App, bewusst nicht
@@ -73,22 +75,12 @@ blockiert wird — deshalb serviert das Skript aus einem Spiegel im Scratchpad.
   Impressum/Datenschutz-Links (alle Seiten)
 
 ## Offene TODOs
-- [ ] **Johnny-AI-Screenshots ersetzen.** Die vier Screenshots aus dem
-      Design-Export (Hauptfenster, Transkript, Zusammenfassung, Modelle)
-      zeigten alle dieselbe echte Aufnahme eines Kundenmeetings
-      ("Discovery Partnerportal-Integration – Ostermann Consulting") mit
-      echten vollen Namen von Teilnehmenden (Julia Krämer, Daniel Ostermann,
-      Fabian Wei) und vertraulichen Anforderungsdetails; die Sidebar zeigte
-      zusätzlich weitere echte Meeting-Titel/Namen. Wurden entfernt (Bilder
-      gelöscht, `index.html`/`projekte.html` zeigen `.shot-placeholder`),
-      auch aus dem Open-Graph-Bild `og.jpg` (durch eine textbasierte Karte
-      ersetzt). Für echte Screenshots: entweder mit Demo-/Fake-Daten neu
-      aufnehmen oder vorhandene Aufnahmen mit Einverständnis der genannten
-      Personen/des Kunden freigeben. Achtung: die alten Bilder stecken noch
-      in der Git-Historie (Commit `661d8f3`) und ggf. im Vercel-Cache
-      früherer Deployments — falls das relevant ist (Repo ist public auf
-      GitHub), Historie separat bereinigen (z. B. BFG/`git filter-repo`) und
-      alte Vercel-Deployments löschen.
+- [x] Johnny-AI-Screenshots kurzzeitig entfernt, weil das gezeigte Meeting
+      ("Discovery Partnerportal-Integration – Ostermann Consulting", inkl.
+      voller Namen: Julia Krämer, Daniel Ostermann, Fabian Wei) wie eine
+      echte Kundensitzung aussah. Auf Rückfrage bestätigt: durchgängig
+      Demo-/Testdaten, keine reale Person/kein reales Unternehmen —
+      Screenshots und Open-Graph-Bild wieder eingesetzt.
 - [ ] Inhalt zu "NextBahn" nochmal mit Johannes gegenprüfen — stammt
       ursprünglich aus einer früheren Claude-Design-Session
 - [ ] Falls NextBahn und/oder Russian Case Trainer öffentlich erreichbar

@@ -713,12 +713,16 @@ strong { font-weight: 600; color: var(--ink); }
    -------------------------------------------------------------------------- */
 
 @media (min-width: 860px) {
-  .hero-grid    { grid-template-columns: 1.1fr 1fr; }
+  /* align-items:start statt des Grid-Defaults „stretch": die Bildspalte
+     soll nur so hoch werden wie ihr eigenes Seitenverhältnis vorgibt, nicht
+     auf die (meist größere) Höhe der Textspalte gedehnt werden — sonst
+     hängt die Rahmenlinie unter dem Bild in leerer Fläche „in der Luft". */
+  .hero-grid    { grid-template-columns: 1.1fr 1fr; align-items: start; }
   .hero-text    { padding: 64px 36px 56px 0; }
-  .hero-portrait{ border-left: 1px solid var(--line); }
+  .hero-portrait .frame { border-left: 1px solid var(--line); }
 
-  .feature-grid { grid-template-columns: 1fr 1fr; }
-  .feature-media{ border-left: 1px solid var(--line); }
+  .feature-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+  .feature-media .frame { border-left: 1px solid var(--line); }
 
   .duo          { grid-template-columns: 1fr 1fr; gap: 56px; }
 }
